@@ -1,6 +1,7 @@
 import React from 'react';
 import Portrait from '../img/profile-pics.jpg'
 import { motion } from 'framer-motion';
+import useResumeUrl from '../utils/useResumeUrl';
 import { CodeIcon, GlobeIcon, HeartIcon, LightbulbIcon } from 'lucide-react';
 const AboutSection = () => {
   return <section id="about" className="py-20 relative">
@@ -87,19 +88,25 @@ const AboutSection = () => {
               icon: <HeartIcon className="w-5 h-5" />,
               label: 'Passion for UX'
             }].map((item, index) => <div key={index} className="flex items-center gap-2 text-white/80">
-                  <div className="p-1.5 bg-white/10 backdrop-blur-md rounded-md border border-white/10">
+                  <div className="p-1.5 mb-7 bg-white/10 backdrop-blur-md rounded-md border border-white/10">
                     {item.icon}
                   </div>
-                  <span className="text-sm">{item.label}</span>
+                  <span className="text-sm mb-7">{item.label}</span>
                 </div>)}
             </div>
-            <motion.button whileHover={{
-            scale: 1.05
-          }} whileTap={{
-            scale: 0.95
-          }} className="px-6 py-3 mt-6 bg-white/10 backdrop-blur-md rounded-xl text-white font-medium hover:bg-white/20 transition-all border border-white/10">
-              Download Resume
-            </motion.button>
+            {(() => {
+              const resumeUrl = useResumeUrl();
+              if (resumeUrl) return <motion.a href={resumeUrl} download whileHover={{
+                scale: 1.05
+              }} whileTap={{
+                scale: 0.95
+              }} className="px-6 py-3 bg-white/10 backdrop-blur-md rounded-xl text-white font-medium hover:bg-white/20 transition-all border border-white/10">
+                Download Resume
+              </motion.a>;
+              return <button title="Place resume.pdf in public/ or src/assets/ to enable download" disabled className="px-6 py-3 mt-6 bg-white/5 backdrop-blur-md rounded-xl text-white/60 font-medium transition-all border border-white/10 cursor-not-allowed">
+                Resume unavailable
+              </button>;
+            })()}
           </motion.div>
         </div>
       </div>

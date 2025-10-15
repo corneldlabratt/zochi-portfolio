@@ -4,6 +4,9 @@ import { ExternalLinkIcon, GithubIcon } from 'lucide-react';
 import manage from '../img/manage.png'
 import adcalc from '../img/ad-calc.png'
 import blog from '../img/blog.png'
+import growthApp from '../img/growth-app.png'
+import qrCode from '../img/qrcode.png'
+import todoApp from '../img/todo.png'
 const projects = [{
   id: 1,
   title: 'Zochi Manage',
@@ -30,17 +33,36 @@ const projects = [{
   github: 'https://github.com/corneldlabratt/cornel-blog'
 }, {
   id: 4,
-  title: 'Zochi Manage',
-  description: 'A landing page simple for software teams to plan day-to-day tasks while keeping the larger team goals in view.',
-  image: manage,
-  tags: ['HTML', 'CSS', 'Tailwins CSS', 'Git'],
-  link: 'https://zochicodes-manage-19mf.vercel.app/',
-  github: 'https://github.com/corneldlabratt/zochicodes-manage'
+  title: 'Growth Company app',
+  description: 'A web application designed to help companies track growth metrics, manage team tasks, and visualize progress towards business goals.',
+  image: growthApp,
+  tags: ['HTML', 'Tailwind CSS', 'Git'],
+  link: 'https://saas-landing-page-blond.vercel.app/',
+  github: 'https://github.com/corneldlabratt/saas-landing-page'
+}, {
+  id: 5,
+  title: 'QR Code Generator',
+  description: 'A web application that allows users to generate QR codes for URLs, text, or other data, with options for customization and download.',
+  image: qrCode,
+  tags: ['HTML', 'BootStrap', 'API', 'Git'],
+  link: 'https://qr-code-link-and-text-generator.vercel.app/',
+  github: 'https://github.com/corneldlabratt/QR-code-link-and-text-generator'
+}, {
+  id: 6,
+  title: 'To-do List App',
+  description: 'A simple and intuitive to-do list application that helps users organize tasks, set priorities, and track progress with ease.',
+  image: todoApp,
+  tags: ['HTML', 'CSS', 'Javascript', 'Git'],
+  link: 'https://todo-list-app-zeta-six.vercel.app/',
+  github: 'https://github.com/corneldlabratt/Todo-list-App'
 }];
+
 const categories = ['All', 'React', 'Javascript', 'Next.js'];
 const ProjectsSection = () => {
   const [activeCategory, setActiveCategory] = useState('All');
+  const [showAll, setShowAll] = useState(false);
   const filteredProjects = activeCategory === 'All' ? projects : projects.filter(project => project.tags.includes(activeCategory));
+  const visibleProjects = showAll ? filteredProjects : filteredProjects.slice(0, 4);
   return <section id="projects" className="py-20 relative">
       <div className="container mx-auto px-6">
         <motion.div initial={{
@@ -69,7 +91,7 @@ const ProjectsSection = () => {
           </div>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
-          {filteredProjects.map(project => <motion.div key={project.id} initial={{
+          {visibleProjects.map(project => <motion.div key={project.id} initial={{
           opacity: 0,
           y: 20
         }} whileInView={{
@@ -110,15 +132,15 @@ const ProjectsSection = () => {
               </div>
             </motion.div>)}
         </div>
-        <div className="text-center mt-12">
-          <motion.button whileHover={{
+        {filteredProjects.length > 2 && <div className="text-center mt-12">
+          <motion.button onClick={() => setShowAll(prev => !prev)} whileHover={{
           scale: 1.05
         }} whileTap={{
           scale: 0.95
         }} className="px-6 py-3 bg-white/10 backdrop-blur-md rounded-xl text-white font-medium hover:bg-white/20 transition-all border border-white/10">
-            View All Projects
+            {showAll ? 'Show less' : 'View All Projects'}
           </motion.button>
-        </div>
+        </div>}
       </div>
     </section>;
 };

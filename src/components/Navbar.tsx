@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import useResumeUrl from '../utils/useResumeUrl';
 import { MenuIcon, XIcon } from 'lucide-react';
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -27,6 +28,8 @@ const Navbar = () => {
     name: 'Contact',
     href: '#contact'
   }];
+  const resumeUrl = useResumeUrl();
+
   return <header className={`fixed top-0 left-0 p-3 right-0 z-50 transition-all duration-300 ${isScrolled ? 'py-3' : 'py-5'}`}>
       <div className={`mx-auto px-6 py-2 max-w-7xl transition-all duration-300 ${isScrolled ? 'backdrop-blur-lg bg-transparent/20' : ''} rounded-2xl ${isScrolled ? 'shadow-lg' : ''}`}>
         <div className="flex items-center justify-between">
@@ -47,13 +50,13 @@ const Navbar = () => {
                 {link.name}
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-cyan-300 to-purple-400 group-hover:w-full transition-all duration-300"></span>
               </a>)}
-            <motion.button whileHover={{
+            {resumeUrl ? <motion.a href={resumeUrl} download whileHover={{
             scale: 1.05
           }} whileTap={{
             scale: 0.95
           }} className="px-5 py-2.5 bg-white/10 backdrop-blur-md rounded-xl text-white font-medium hover:bg-white/20 transition-all border border-white/10">
               Resume
-            </motion.button>
+            </motion.a> : <span className="px-5 py-2.5 bg-white/5 backdrop-blur-md rounded-xl text-white/60 font-medium transition-all border border-white/10">Resume</span>}
           </nav>
           {/* Mobile menu button */}
           <div className="md:hidden">
@@ -77,9 +80,9 @@ const Navbar = () => {
               {navLinks.map(link => <a key={link.name} href={link.href} className="text-base font-medium text-white/80 hover:text-white transition-colors px-2 py-1.5" onClick={() => setIsMenuOpen(false)}>
                   {link.name}
                 </a>)}
-              <button className="mt-2 px-5 py-2.5 bg-white/10 backdrop-blur-md rounded-xl text-white font-medium hover:bg-white/20 transition-all border border-white/10 text-left">
+              {resumeUrl ? <a href={resumeUrl} download className="mt-2 px-5 py-2.5 bg-white/10 backdrop-blur-md rounded-xl text-white font-medium hover:bg-white/20 transition-all border border-white/10 text-left">
                 Resume
-              </button>
+              </a> : <span className="mt-2 px-5 py-2.5 bg-white/5 backdrop-blur-md rounded-xl text-white/60 font-medium transition-all border border-white/10 text-left">Resume</span>}
             </div>
           </motion.div>}
       </div>
